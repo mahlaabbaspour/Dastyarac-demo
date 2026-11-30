@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "skills": {
+    "react": {
+      "source": "PyModel/react-frontend-skills",
+      "commit": "85f6b473fa54e3df9276b1aa52470e2cecf86931",
+      "sourceType": "github",
+      "skillPath": "skills/react/SKILL.md",
+      "computedHash": "d18cff46b8581c0f261ec0255a39ef21457b88c7a4fdcf8222018b2d9917ad1b"
+    },
+    "tailwind": {
+      "source": "PyModel/react-frontend-skills",
+      "commit": "85f6b473fa54e3df9276b1aa52470e2cecf86931",
+      "sourceType": "github",
+      "skillPath": "skills/tailwind/SKILL.md",
+      "computedHash": "48970e0d3348c1785a161f63d7ea3ad3d11d4b0bf0c050e3b2b842ae77ec70e3"
+    },
+    "typescript": {
+      "source": "PyModel/react-frontend-skills",
+      "commit": "85f6b473fa54e3df9276b1aa52470e2cecf86931",
+      "sourceType": "github",
+      "skillPath": "skills/typescript/SKILL.md",
+      "computedHash": "62842665b2aad317ff1387080aaebddba22b4e0b49bfe4f55adf60325c1688db"
+    }
+  }
+}

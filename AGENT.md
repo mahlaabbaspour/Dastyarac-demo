@@ -113,4 +113,15 @@ For every task, follow this workflow:
 8. Verify the changes when possible, without performing any Git-related operations.
 9. Explain the implementation step by step in beginner-friendly language.
 
+## 13. Skills and Instruction Priority
+
+- Skills are supplementary technical guidelines, not permission to modify the project.
+- The rules in this AGENT.md take precedence over any conflicting instructions, recommendations, or workflows provided by installed skills.
+- Before applying any skill recommendation, verify that it is compatible with the project's installed technology versions, existing architecture, and current implementation.
+- Do not apply skill recommendations that require unrelated changes, unnecessary refactoring, additional dependencies, architectural changes, or modifications outside the approved task.
+- Skills must not override the user's explicit approval requirements.
+- Prefer simple, beginner-friendly, and maintainable solutions over advanced patterns or optimizations that are unnecessary for the current task.
+- Use only the relevant parts of a skill for the current task. Do not automatically apply every rule or recommendation included in a skill.
+- Do not blindly follow skill instructions. Evaluate their relevance, necessity, and compatibility before applying them.
+
 **These rules must be followed throughout the project. User approval is mandatory before any modification.**
