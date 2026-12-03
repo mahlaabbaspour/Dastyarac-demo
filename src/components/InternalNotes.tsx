@@ -13,6 +13,7 @@ export type NotesView = {
   text?: string;
   saveDisabled?: boolean;
   status?: string;
+  onClose?: () => void
 };
 
 export function InternalNotes({
@@ -21,6 +22,7 @@ export function InternalNotes({
   text,
   saveDisabled = true,
   status,
+  onClose
 }: NotesView) {
   return (
     <>
@@ -55,7 +57,7 @@ export function InternalNotes({
               فقط برای تیم پشتیبانی
             </p>
           </div>
-          <button type="button" className={ghost}>
+          <button type="button" className={ghost} onClose={() => setOpenNotes(false)}>
             بستن
           </button>
         </header>

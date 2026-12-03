@@ -14,6 +14,7 @@ export type ReplyView = {
   sent?: boolean;
   confirmation?: string;
   sendDisabled?: boolean;
+  onOpenNotes?: () => void
 };
 
 export function ReplyComposer({
@@ -22,6 +23,7 @@ export function ReplyComposer({
   confirmation = "پاسخ در گفتگوی تیکت ثبت شد.",
   sendDisabled = true,
   children,
+  onOpenNotes
 }: ReplyView & { children?: ReactNode }) {
   return (
     <section aria-labelledby="reply-title" className={card}>
@@ -42,6 +44,7 @@ export function ReplyComposer({
           aria-haspopup="dialog"
           aria-controls="notes-panel"
           className={button}
+          onClick={onOpenNotes}
         >
           <Icon name="lock" className="size-4" />
           یادداشت‌های داخلی

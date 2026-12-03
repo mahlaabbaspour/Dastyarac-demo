@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { InternalNotes, type NotesView } from "./InternalNotes";
 import { ReplyComposer, type ReplyView } from "./ReplyComposer";
 import { SuggestionPanel, type SuggestionView } from "./SuggestionPanel";
@@ -35,6 +35,8 @@ export default function TicketReview({
   notes,
   showPreviewError,
 }: TicketReviewProps) {
+  const [openNots, setOpenNotes] = useState(false);
+
   const panel = suggestion && <SuggestionPanel {...suggestion} />;
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
@@ -67,7 +69,11 @@ export default function TicketReview({
           >
             <MessageCard message={latest} />
           </div>
-          <ReplyComposer sent={ticket.answered} {...reply}>
+          <ReplyComposer
+            sent={ticket.answered}
+            {...reply}
+            onOpenNotes={() => setOpenNotes(true)}
+          >
             {panel}
           </ReplyComposer>
         </div>
