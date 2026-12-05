@@ -1,16 +1,21 @@
 import { TicketFeedback, type FeedbackView } from "./TicketFeedback";
-import { Icon, inset, muted } from "./TicketPrimitives";
+import { Icon, inset, muted } from "./primitives";
 
 export type SuggestionView = {
   text: string;
   stage?: "draft" | "accepted" | "editing" | "reviewed";
   feedback?: FeedbackView;
+  // Callback signatures for the implementer to wire up (not used yet).
+  onAccept?: () => void;
+  onEdit?: () => void;
 };
 
 export function SuggestionPanel({
   text,
   stage = "draft",
   feedback,
+  onAccept,
+  onEdit,
 }: SuggestionView) {
   return (
     <section
@@ -34,6 +39,7 @@ export function SuggestionPanel({
                 type="button"
                 aria-controls="reply-text"
                 className="group grid justify-items-center gap-1 px-1 text-[13px]"
+                onClick={onAccept}
               >
                 <span className="grid size-11 place-items-center rounded-full border border-[#acd6c9] bg-[#eaf7f2] text-[#11634d] group-hover:ring-2 group-hover:ring-slate-200">
                   <Icon name="check" />
@@ -44,6 +50,7 @@ export function SuggestionPanel({
                 type="button"
                 aria-controls="reply-text"
                 className="group grid justify-items-center gap-1 px-1 text-[13px]"
+                onClick={onEdit}
               >
                 <span className="grid size-11 place-items-center rounded-full border border-[#bfd2ef] bg-[#edf4ff] text-[#194aa5] group-hover:ring-2 group-hover:ring-slate-200">
                   <Icon name="pen" />

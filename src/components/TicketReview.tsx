@@ -1,7 +1,10 @@
 import { useRef, useState } from "react";
 import { InternalNotes, type NotesView } from "./InternalNotes";
-import { ReplyComposer, type ReplyView } from "./ReplyComposer";
-import { SuggestionPanel, type SuggestionView } from "./SuggestionPanel";
+import {
+  SuggestedReply,
+  type ReplyView,
+  type SuggestionView,
+} from "../features/ai-suggestions";
 import {
   MessageCard,
   TicketConversation,
@@ -35,10 +38,17 @@ export default function TicketReview({
   notes,
   showPreviewError,
 }: TicketReviewProps) {
-  const [openNots, setOpenNotes] = useState(false);
-
-  const panel = suggestion && <SuggestionPanel {...suggestion} />;
+  // const [openNots, setOpenNotes] = useState(false);
+  const [messages, setMessages] = useState<readonly TicketMessage[]>([
+    ...history,
+    latest,
+  ]);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  const currentMessage = messages.at(-1);
+  const currentHistory = messages.slice(0, messages.length - 1);
+
+  if (currentMessage === undefined) return null;
 
   return (
     <div
@@ -57,7 +67,7 @@ export default function TicketReview({
       <main className={`${shell} pt-5 pb-8`}>
         <TicketSummary ticket={ticket} />
         <TicketConversation
-          history={history}
+          history={currentHistory}
           count={messageCount}
           bottomPageRef={bottomRef}
         />
@@ -67,15 +77,25 @@ export default function TicketReview({
             tabIndex={-1}
             className="min-w-0 scroll-mt-4 rounded-xl"
           >
-            <MessageCard message={latest} />
+            <MessageCard message={currentMessage} />
           </div>
-          <ReplyComposer
-            sent={ticket.answered}
-            {...reply}
-            onOpenNotes={() => setOpenNotes(true)}
-          >
-            {panel}
-          </ReplyComposer>
+          <SuggestedReply
+            suggestion={suggestion}
+            reply={{ ...reply, sent: ticket.answered || reply?.sent }}
+            // onOpenNotes={() => setOpenNotes(true)}
+            onSendReply={(text) =>
+              setMessages((prev) => [
+                ...prev,
+                {
+                  id: String(Date.now()),
+                  author: "پشتیبان",
+                  role: "support",
+                  text: text,
+                  timestamp: "همین حالا",
+                },
+              ])
+            }
+          />
         </div>
         <p className={`${muted} mt-6 text-center`}>
           داده‌ها نمونه‌اند؛ هیچ پیامی خارج از این پیش‌نمایش ارسال نمی‌شود.

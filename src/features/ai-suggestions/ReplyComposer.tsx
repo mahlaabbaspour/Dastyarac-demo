@@ -7,14 +7,16 @@ import {
   inset,
   muted,
   primary,
-} from "./TicketPrimitives";
+} from "./primitives";
 
 export type ReplyView = {
   text?: string;
   sent?: boolean;
   confirmation?: string;
   sendDisabled?: boolean;
-  onOpenNotes?: () => void
+  onOpenNotes?: () => void;
+  onTextChange?: (text: string) => void;
+  onSend?: () => void;
 };
 
 export function ReplyComposer({
@@ -23,7 +25,9 @@ export function ReplyComposer({
   confirmation = "پاسخ در گفتگوی تیکت ثبت شد.",
   sendDisabled = true,
   children,
-  onOpenNotes
+  onOpenNotes,
+  onTextChange,
+  onSend,
 }: ReplyView & { children?: ReactNode }) {
   return (
     <section aria-labelledby="reply-title" className={card}>
@@ -69,7 +73,8 @@ export function ReplyComposer({
               className={`${field} min-h-[104px] resize-y`}
               placeholder="پاسخ خود را بنویسید…"
               aria-describedby="reply-hint"
-              defaultValue={text}
+              value={text ?? ""}
+              onChange={(event) => onTextChange?.(event.target.value)}
               required
             />
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -80,6 +85,7 @@ export function ReplyComposer({
                 type="button"
                 className={`${primary} w-full min-[601px]:w-auto`}
                 disabled={sendDisabled}
+                onClick={onSend}
               >
                 <Icon name="send" />
                 ارسال به کاربر

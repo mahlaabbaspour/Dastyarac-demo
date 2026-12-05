@@ -1,4 +1,4 @@
-import { Icon, button, field, muted } from "./TicketPrimitives";
+import { Icon, button, field, muted } from "./primitives";
 
 export type Score = 1 | 2 | 3 | 4 | 5;
 export type FeedbackView = {
@@ -9,6 +9,11 @@ export type FeedbackView = {
   reasonError?: boolean;
   saveDisabled?: boolean;
   summary?: string;
+  // Callback signatures for the implementer to wire up (not used yet).
+  onScoreChange?: (score: Score) => void;
+  onReasonChange?: (reason: string) => void;
+  onCommentChange?: (comment: string) => void;
+  onSaveFeedback?: () => void;
 };
 
 const ratings = [
@@ -34,6 +39,10 @@ export function TicketFeedback({
   reasonError,
   saveDisabled = true,
   summary,
+  onScoreChange,
+  onReasonChange,
+  onCommentChange,
+  onSaveFeedback,
 }: FeedbackView) {
   if (summary)
     return (
@@ -62,7 +71,7 @@ export function TicketFeedback({
                 name="suggestion-rating"
                 value={rating.score}
                 checked={score === rating.score}
-                readOnly
+                onChange={() => onScoreChange?.(rating.score)}
               />
               <span className="grid min-h-[50px] place-content-center justify-items-center gap-[3px] rounded-lg py-1 text-center text-[11px] leading-[1.5] text-[#4b5f76] hover:bg-blue-50 peer-checked:bg-[#eaf1fd] peer-checked:font-bold peer-checked:text-[#194aa5] peer-focus-visible:outline-2 peer-focus-visible:outline-[#2866ce]">
                 <Icon name="star" className={`size-[19px] ${rating.color}`} />
@@ -81,7 +90,8 @@ export function TicketFeedback({
             <select
               id="feedback-reason"
               className={`${field} min-h-11 aria-invalid:border-[#a52d3d]`}
-              defaultValue={reason ?? ""}
+              value={reason ?? ""}
+              onChange={(event) => onReasonChange?.(event.target.value)}
               required
               aria-invalid={reasonError}
               aria-describedby={reasonError ? "reason-error" : undefined}
@@ -109,7 +119,8 @@ export function TicketFeedback({
             <textarea
               id="feedback-comment"
               className={`${field} min-h-[72px] resize-y`}
-              defaultValue={comment}
+              value={comment ?? ""}
+              onChange={(event) => onCommentChange?.(event.target.value)}
               maxLength={500}
               placeholder="اگر نکته‌ای دارید، کوتاه بنویسید…"
             />
@@ -120,6 +131,7 @@ export function TicketFeedback({
         type="button"
         disabled={saveDisabled}
         className={`${button} justify-self-start`}
+        onClick={onSaveFeedback}
       >
         ثبت فقط بازخورد
       </button>
